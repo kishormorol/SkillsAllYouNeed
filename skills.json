@@ -1,7 +1,7 @@
 {
   "version": "1.8",
-  "generated": "2026-11-26",
-  "count": 227,
+  "generated": "2026-11-29",
+  "count": 229,
   "ecosystems": [
     "Claude",
     "Claude Code",
@@ -2278,6 +2278,18 @@
       "source": "https://github.com/rnthking/redya-skills/tree/4f7d0c1f85555db664feb94eea2a5caa17a0be21/skill/redya-xiaohongshu"
     },
     {
+      "id": "cc-skill-bloxstack-onboarding",
+      "name": "BloxStack Onboarding",
+      "ecosystem": "Claude Code",
+      "category": "Integration",
+      "status": "Beta",
+      "description": "Third-party skill (BloxStack/skills) that connects the assistant to Bloxstack, a workspace for Roblox creators, over its remote MCP server with browser OAuth: the person signs in with Roblox and approves one studio, then the assistant can read the studio's games and tasks and, only with their go-ahead, set up an account, portfolio, playtest or forum post. New accounts get a free hour of the hosted Bloxstack Studio agent.",
+      "trigger": "\"Connect me to BloxStack and show me what my Roblox team is working on.\"",
+      "howto": "Install with `npx skills add BloxStack/skills --skill bloxstack-onboarding`, or add the remote MCP server directly: `claude mcp add --transport http bloxstack https://bloxstack.app/mcp`. Sign in through the `authenticate` tool or `/mcp`: choose Continue with Roblox, then allow one studio. Writes happen only after the person agrees.",
+      "example": "A Roblox team member asks what to work on next. After the Roblox sign-in the assistant names the selected studio, reads its open tasks and suggests one from the board; if the board is empty it offers a draft task in chat.",
+      "source": "https://github.com/BloxStack/skills/tree/89c816a817919dd450bd7b3e3d46a5a4d63050e8/skills/bloxstack-onboarding"
+    },
+    {
       "id": "oc-plan-mode",
       "name": "Plan Mode",
       "ecosystem": "OpenCode",
@@ -2612,6 +2624,18 @@
       "howto": "Set up Codex cloud for the repository, enable code review in Codex settings (requires push or admin permission), then comment `@codex review` on a pull request or turn on automatic reviews. Add a `## Code Review Rules` section to AGENTS.md for repository-specific guidance, and reply in the PR to ask Codex to fix what it found.",
       "example": "Comment `@codex review` on a PR; Codex flags a P1 missing authorization check, and a follow-up comment asks it to push the fix to the same PR.",
       "source": "https://developers.openai.com/codex/integrations/github"
+    },
+    {
+      "id": "cx-skill-govisit-toolkit",
+      "name": "GoVisit Travel Toolkit",
+      "ecosystem": "Codex",
+      "category": "API",
+      "status": "Stable",
+      "description": "Third-party MIT toolkit (inhotel-io/govisit-toolkit) of 25 small skills that call the public GoVisit.ai travel API with one HTTPS POST each, no key or session: search destinations, places, documentation and blog posts; list a destination's places, activities, categories and highlights; read place overviews, visit facts and FAQs; and search booking availability where supported. Results carry stable codes and canonical links.",
+      "trigger": "\"Find GoVisit destinations for a weekend of hiking near Lisbon, then list the top places there.\"",
+      "howto": "Install the whole set with `npx skills add inhotel-io/govisit-toolkit`, or one skill with `--skill <name>` (for example `govisit-search-destinations`). Each skill's SKILL.md gives the endpoint under `https://govisit.ai/api/tools/v1/` and its JSON arguments; it works in any agent that loads SKILL.md files.",
+      "example": "Ask for a destination by travel intent; the agent calls search_destinations, picks the matching code, then calls list_destination_places and get_place_visit_facts for the top results and answers with links.",
+      "source": "https://github.com/inhotel-io/govisit-toolkit/tree/38d221c54ee6a221a254ec5989f1e0412564b94a/skills"
     },
     {
       "id": "pi-compaction",
